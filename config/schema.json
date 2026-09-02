@@ -156,6 +156,7 @@
         "whisper_cpp": {
           "fallback_cli": false,
           "gpu_layers": 999,
+          "language": "en",
           "model": "base",
           "models_dirs": [
             "~/.local/share/hyprwhspr-rs/models"
@@ -163,6 +164,7 @@
           "no_speech_threshold": 0.6000000238418579,
           "prompt": "Transcribe with proper capitalization, including sentence beginnings, proper nouns, titles, and standard English capitalization rules.",
           "threads": 4,
+          "translate": false,
           "vad": {
             "enabled": false,
             "min_silence_ms": 100,
@@ -551,6 +553,7 @@
           "default": {
             "fallback_cli": false,
             "gpu_layers": 999,
+            "language": "en",
             "model": "base",
             "models_dirs": [
               "~/.local/share/hyprwhspr-rs/models"
@@ -558,6 +561,7 @@
             "no_speech_threshold": 0.6000000238418579,
             "prompt": "Transcribe with proper capitalization, including sentence beginnings, proper nouns, titles, and standard English capitalization rules.",
             "threads": 4,
+            "translate": false,
             "vad": {
               "enabled": false,
               "min_silence_ms": 100,
@@ -666,6 +670,11 @@
           "format": "int32",
           "default": 999
         },
+        "language": {
+          "description": "Default spoken-language code passed to whisper via `--language`.\nUse a BCP-47 / whisper language code such as `\"en\"`, `\"fr\"`, or `\"auto\"`.\nCan be overridden per-recording via `hyprwhspr-rs record toggle --lang <code>`.",
+          "type": "string",
+          "default": "en"
+        },
         "model": {
           "type": "string",
           "default": "base"
@@ -693,6 +702,10 @@
           "format": "uint",
           "default": 4,
           "minimum": 0
+        },
+        "translate": {
+          "type": "boolean",
+          "default": false
         },
         "vad": {
           "$ref": "#/$defs/VadConfig",
